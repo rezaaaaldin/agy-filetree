@@ -1,0 +1,12 @@
+{
+  "name": "agy-filetree",
+  "displayName": "Live Filetree",
+  "version": "1.0.0",
+  "description": "Monitor every file Antigravity reads, edits, and commits in real time — Side Pane UI for Antigravity IDE/App plus a live split-pane TUI for Antigravity CLI.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Live Filetree to monitor files touched in this session",
+    "Show which files have been read, edited, or committed so far",
+    "Inspect uncommitted git diffs for files modified by the agent"
+  ]
+}

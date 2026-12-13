@@ -1,0 +1,52 @@
+{
+  "name": "agy-filetree",
+  "version": "1.0.0",
+  "description": "Live file monitor plugin (IDE Side Pane MCP App + Hooks + CLI TUI) for Google Antigravity — see every file the agent reads, edits, and commits in real time.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/rezaaaaldin/agy-filetree#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rezaaaaldin/agy-filetree.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rezaaaaldin/agy-filetree/issues"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "mcp",
+    "mcp-app",
+    "plugin",
+    "filetree",
+    "git-diff",
+    "tui"
+  ],
+  "bin": {
+    "agy-filetree": "./dist/cli/agy-filetree.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:tsc": "tsc -p tsconfig.json",
+    "build:bundle": "node scripts/bundle-server.mjs",
+    "build:ui": "vite build --config vite.config.ts",
+    "build": "npm run build:tsc && npm run build:bundle && npm run build:ui",
+    "test": "node --test dist/core/*.test.js",
+    "cli": "node dist/cli/agy-filetree.mjs",
+    "install-plugin": "node scripts/install-plugin.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^0.4.1",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}

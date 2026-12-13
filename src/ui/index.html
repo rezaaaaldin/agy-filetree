@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Filetree | Antigravity</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="top-header">
+        <div class="title-row">
+          <h1 id="workspace-title" class="workspace-title">Files: Loading...</h1>
+          <div class="session-picker-wrap">
+            <label for="session-select" class="visually-hidden">Active session</label>
+            <select id="session-select" class="session-select" aria-label="Active session">
+              <option value="">Latest session</option>
+            </select>
+          </div>
+        </div>
+
+        <section id="status-card" class="status-card" aria-live="polite">
+          <div class="status-main">
+            <span id="status-icon" class="status-icon is-idle" aria-hidden="true"></span>
+            <div class="status-copy">
+              <div class="status-label" id="right-now-label">RIGHT NOW</div>
+              <div class="status-headline" id="right-now-headline">Scanning workspace...</div>
+              <div class="status-detail" id="right-now-detail">Connecting to Live Filetree</div>
+            </div>
+          </div>
+
+          <div id="git-bar" class="card-divider git-bar" hidden>
+            <span class="git-branch" id="git-branch"></span>
+            <span class="git-right">
+              <span class="git-diff" id="git-diff"></span>
+              <span class="git-status-text" id="git-status-pill"></span>
+            </span>
+          </div>
+
+          <div class="card-divider legend-row" role="group" aria-label="Filter by file activity">
+            <button type="button" class="legend-item is-read" data-filter="read" aria-pressed="false">
+              <span class="dot dot-read" aria-hidden="true"></span>Read
+            </button>
+            <button type="button" class="legend-item is-edit" data-filter="edit" aria-pressed="false">
+              <span class="dot dot-edit" aria-hidden="true"></span>Edited
+            </button>
+            <button type="button" class="legend-item is-commit" data-filter="commit" aria-pressed="false">
+              <span class="dot dot-commit" aria-hidden="true"></span>Committed
+            </button>
+            <span id="filter-clear-wrap" class="filter-clear-wrap" hidden>
+              <button type="button" id="btn-clear-filter" class="text-btn">Reset</button>
+            </span>
+          </div>
+        </section>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.4" />
+            <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <label for="file-search" class="visually-hidden">Find a file</label>
+          <input
+            id="file-search"
+            type="search"
+            class="search-input"
+            placeholder="Find a file"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Filetree controls">
+          <button type="button" id="btn-refresh" class="tool-btn">Refresh</button>
+          <button type="button" id="btn-collapse" class="tool-btn">Collapse all</button>
+          <button type="button" id="btn-sizes" class="tool-btn" aria-pressed="false">Show sizes</button>
+          <button type="button" id="btn-up" class="tool-btn">Up a folder</button>
+          <button type="button" id="btn-back" class="tool-btn" hidden>Back to project</button>
+          <button type="button" id="btn-hidden" class="tool-btn" aria-pressed="false">Show hidden</button>
+        </div>
+      </header>
+
+      <main class="scroll-body">
+        <section class="panel-section">
+          <div class="section-head">
+            <button
+              type="button"
+              id="btn-toggle-touched"
+              class="section-toggle"
+              aria-expanded="true"
+            >
+              <span id="touched-chevron" class="section-chev" aria-hidden="true">▾</span>
+              <span class="section-title">TOUCHED</span>
+            </button>
+            <span id="touched-count" class="section-meta">0 FILES</span>
+          </div>
+          <div id="touched-body" class="section-body">
+            <ul id="touched-list" class="file-list" role="list"></ul>
+            <div id="touched-more-wrap" class="more-wrap" hidden>
+              <button type="button" id="btn-touched-more" class="more-btn"></button>
+            </div>
+            <p id="touched-empty" class="empty-hint">Nothing touched yet</p>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2 class="section-title">ALL FILES</h2>
+            <span id="tree-meta" class="section-meta">WORKSPACE</span>
+          </div>
+          <ul id="file-tree" class="tree-list" role="tree" aria-label="Workspace files"></ul>
+          <p id="tree-empty" class="empty-hint" hidden>No matching files found.</p>
+          <p id="tree-truncated" class="truncated-hint" hidden>
+            Showing first 2,500 files. Use search to filter.
+          </p>
+        </section>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <dialog id="diff-dialog" closedby="any" aria-labelledby="diff-title">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <div class="dialog-title-wrap">
+            <h1 id="diff-title" class="dialog-title">Diff Preview</h1>
+            <span id="diff-stats" class="dialog-stats"></span>
+          </div>
+          <div class="dialog-actions">
+            <button type="button" id="diff-open-btn" class="tool-btn">Open ↗</button>
+            <button type="button" id="diff-send-btn" class="tool-btn" hidden>Send to Chat</button>
+            <form method="dialog">
+              <button type="submit" class="tool-btn" autofocus>Close</button>
+            </form>
+          </div>
+        </div>
+        <pre id="diff-body" class="diff-body"></pre>
+      </div>
+    </dialog>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
